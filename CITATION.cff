@@ -3,11 +3,14 @@ message: "If you use these verification notes, summary tables, or scripts, pleas
 type: dataset
 title: "Independent Raw-Data Verification and Methodological Boundary Notes on Selected Conjectures"
 version: "1.0.0"
+doi: "10.5281/zenodo.25415476"
 date-released: "2026-12-19"
 license: "CC-BY-4.0"
+repository-code: "https://github.com/jianghy19/conjectures-raw-verification"
 authors:
   - family-names: "Jiang"
     given-names: "Hanyu"
+    orcid: "https://orcid.org/0009-0002-1832-3804"
   - family-names: "Yue"
     given-names: "Xiao (Michael)"
 keywords:

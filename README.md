@@ -1,5 +1,7 @@
 # Independent Raw-Data Verification and Methodological Boundary Notes on Selected Conjectures
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25415476.svg)](https://doi.org/10.5281/zenodo.25415476)
+
 This repository collects independent, primary-data verification notes, symmetric control summaries, and a selected public accession index for **twelve selected entries** from the public [Claude Conjectures](https://conjectures.claude.com/) catalog (released December 2026).
 
 ## Scope and Scientific Stance
@@ -80,5 +82,9 @@ No raw instrument files (Thermo `.raw`, `.mzML`, `.fastq.gz`, `.sra`) or third-p
 
 ## Authors
 
-- **Hanyu Jiang** — Study Design, Primary Raw-Data Verification, and Case Analyses
+- **Hanyu Jiang** ([ORCID: 0009-0002-1832-3804](https://orcid.org/0009-0002-1832-3804)) — Study Design, Primary Raw-Data Verification, and Case Analyses
 - **Xiao (Michael) Yue** — Computational Modeling & Methodology Audit
+
+## Citation
+
+Permanent archival record: [10.5281/zenodo.25415476](https://doi.org/10.5281/zenodo.25415476) (citation metadata in [CITATION.cff](CITATION.cff)).
