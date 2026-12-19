@@ -8,8 +8,9 @@ c/4	SRA	SRR11580890	Illumina metagenome reads	Permafrost metagenome DNA run 3 fo
 c/4	ENA	ERZ23832062	Metagenome assembly	Dutch agricultural soil reference assembly for scan 5207 locus	https://www.ebi.ac.uk/ena/browser/view/ERZ23832062
 c/4	SRA	SRR8196863	Illumina metagenome reads	95,962,820 raw DNA reads used for scan 5207 AAA-GAA phasing	https://www.ncbi.nlm.nih.gov/sra/?term=SRR8196863
 c/7	SRA	SRR28211700	Metagenome reads	Rotten-wood metagenome (264,495 reads) for 6 array junctions	https://www.ncbi.nlm.nih.gov/sra/?term=SRR28211700
-c/7	GenBank	JBBCGK010000001.1	Contig assembly	Rotten-wood CRISPR-like array reference contig	https://www.ncbi.nlm.nih.gov/nuccore/JBBCGK010000001.1
-c/7	GenBank	PRJNA1158499	BioProject metadata	Metadata index for gut metagenome runs (116 runs)	https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1158499
+c/7	GenBank	JBBCGK010000001.1	Contig assembly	Rotten-wood CRISPR-like array reference contig (GCA_037200965.1)	https://www.ncbi.nlm.nih.gov/nuccore/JBBCGK010000001.1
+c/7	GenBank	JBBCBH010010880.1	Contig assembly	Companion bacterium mobile-element contig matching the 2,180 nt array segment (GCA_037975565.1)	https://www.ncbi.nlm.nih.gov/nuccore/JBBCBH010010880.1
+c/7	BioProject	PRJNA1158499	BioProject metadata	Metadata index for gut metagenome runs (116 runs)	https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1158499
 c/7	ENA	ERP194922	Study metadata	Metadata index for environmental runs (186 runs)	https://www.ebi.ac.uk/ena/browser/view/ERP194922
 c/7	NCBI Assembly	tables/c007_panel_397_accessions.tsv	GenBank assembly manifest	Full 397-assembly M. smithii / M. intestini orientation-blind panel (see companion TSV)	https://www.ncbi.nlm.nih.gov/datasets/genome/
 c/20	PRIDE	PXD008622	Thermo RAW & MGF	Gammarus fossarum testis proteomics (20 RAW files, 24.29 GB; 1,106,968 MGF spectra)	https://www.ebi.ac.uk/pride/archive/projects/PXD008622
@@ -63,7 +64,7 @@ c/180	BioProject	PRJNA1084886	Peatland MAGs	711 public assembly records (697 GCA
 c/180	GenBank	GCA_052145775.1	CAVYPR01 MAG	Peatland target-lineage assembly 1 (with GCA_963731845.1, GCA_963770505.1)	https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_052145775.1/
 c/180	GenBank	GCA_963731845.1	CAVYPR01 MAG	Peatland target-lineage assembly 2	https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_963731845.1/
 c/180	GenBank	GCA_963770505.1	CAVYPR01 MAG	Peatland target-lineage assembly 3	https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_963770505.1/
-c/180	RefSeq/GenBank	GCF_000022565.1	Acidobacteriota/RAAP-2 control	Expanded competition reference panel (12 retrieved assemblies: GCF_000022565.1, GCF_000178975.2, GCF_000265425.1, GCF_000014005.1, GCA_001443545.1, GCA_002255315.1, GCA_002255565.1, GCA_00245225.1, GCA_003131275.1, GCA_003131665.1, GCA_003132165.1, GCA_003132205.1)	https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000022565.1/
+c/180	RefSeq	GCF_000022565.1	Acidobacteriota/RAAP-2 control	Expanded competition reference panel (12 retrieved assemblies: GCF_000022565.1, GCF_000178975.2, GCF_000265425.1, GCF_000014005.1, GCA_001443545.1, GCA_002255315.1, GCA_002255565.1, GCA_00245225.1, GCA_003131275.1, GCA_003131665.1, GCA_003132165.1, GCA_003132205.1)	https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000022565.1/
 c/180	SRA	SRR5824231	Peatland DNA reads	Adjacent-depth peatland metagenome run 1 (15,381,613 pairs)	https://www.ncbi.nlm.nih.gov/sra/?term=SRR5824231
 c/180	SRA	SRR7027741	Peatland DNA reads	Adjacent-depth peatland metagenome run 2 (53,818,950 pairs)	https://www.ncbi.nlm.nih.gov/sra/?term=SRR7027741
 c/220	GenBank	GCA_047496055.1	ONT haplotype	Brachyteles arachnoides individual Serena (hap1; p.*90S stop-loss)	https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_047496055.1/

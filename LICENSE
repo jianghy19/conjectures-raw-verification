@@ -23,14 +23,14 @@ Dual License Notice
    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
    THE SOFTWARE.
 
-2. Technical Notes and Summary Data Tables (README.md, cases/*.md, tables/*.tsv)
+2. Technical Notes and Summary Data Tables (README.md, CITATION.cff, SHA256SUMS, cases/*.md, tables/*.tsv)
    Licensed under the Creative Commons Attribution 4.0 International License
    (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
 
 3. Third-Party Public Primary Data
    No raw instrument files (Thermo RAW, mzML, FASTQ, SRA) or third-party genome
    assemblies are redistributed in this repository. All primary datasets remain
-   governed by their original public archive licenses (PRIDE, ENA, NCBI
-   SRA/RefSeq/GenBank, UCSC Genome Browser, GENCODE, and gnomAD) and are cited
+   governed by their original public archive licenses (PRIDE, MassIVE, ENA, NCBI
+   SRA/TSA/RefSeq/GenBank, UCSC Genome Browser, GENCODE, and gnomAD) and are cited
    by selected public accessions in tables/public_accessions.tsv and companion
    accession tables in tables/.

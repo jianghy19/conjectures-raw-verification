@@ -4,7 +4,7 @@ type: dataset
 title: "Independent Raw-Data Verification and Methodological Boundary Notes on Selected Conjectures"
 version: "1.0.0"
 date-released: "2026-12-19"
-license: "MIT AND CC-BY-4.0"
+license: "CC-BY-4.0"
 authors:
   - family-names: "Jiang"
     given-names: "Hanyu"

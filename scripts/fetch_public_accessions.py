@@ -3,8 +3,8 @@
 
 This utility reads tables/public_accessions.tsv and prints deterministic archive
 queries (ENA Portal API, PRIDE API, NCBI Datasets CLI, or UCSC URLs) for a
-selected case or for all twelve cases. No raw instrument files are downloaded
-unless --fetch-metadata is explicitly passed.
+selected case or for all twelve cases. No raw instrument files are downloaded;
+--fetch-metadata queries lightweight JSON metadata only.
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ import argparse
 import csv
 import json
 import pathlib
+import re
 import sys
 import urllib.request
 
@@ -28,25 +29,39 @@ def load_manifest() -> list[dict[str, str]]:
 
 def suggested_command(row: dict[str, str]) -> str:
     archive = row["archive"].upper()
-    acc = row["accession"]
+    acc = row["accession"].strip()
+    if acc.startswith("tables/") and acc.endswith(".tsv"):
+        if acc.endswith("c007_panel_397_accessions.tsv"):
+            return (
+                f"cut -f2 {acc} | tail -n +2 > c007_accs.txt && "
+                "datasets download genome accession --inputfile c007_accs.txt --include genome,gff3"
+            )
+        return f"# Companion accession manifest: inspect {acc} directly (column run_accession / assembly)"
     if archive == "PRIDE":
         return f"curl -sS 'https://www.ebi.ac.uk/pride/ws/archive/v2/projects/{acc}/files?pageSize=200'"
-    if archive in {"ENA", "SRA"} and acc.startswith(("ERR", "SRR", "DRR", "ERP", "SRP", "PRJ")):
+    if archive in {"ENA", "SRA", "BIOPROJECT"} and acc.startswith(("ERR", "SRR", "DRR", "ERP", "SRP", "PRJ")):
         return (
             "curl -sS 'https://www.ebi.ac.uk/ena/portal/api/filereport"
             f"?accession={acc}&result=read_run&fields=run_accession,fastq_ftp,fastq_md5,read_count,base_count'"
         )
-    if archive in {"REFSEQ", "GENBANK"} and acc.startswith(("GCF_", "GCA_")):
+    if acc.startswith(("GCF_", "GCA_")):
         return f"datasets download genome accession {acc} --include genome,gff3,protein"
     return f"# See primary public URL: {row['url']}"
 
 
 def fetch_json_metadata(row: dict[str, str], timeout: int = 20) -> dict[str, object]:
     archive = row["archive"].upper()
-    acc = row["accession"]
+    acc = row["accession"].strip()
+    if acc.startswith("tables/") and acc.endswith(".tsv"):
+        comp_path = ROOT / acc
+        n_rows = 0
+        if comp_path.is_file():
+            with comp_path.open("r", encoding="utf-8", newline="") as fh:
+                n_rows = max(0, sum(1 for _ in fh) - 1)
+        return {"accession": acc, "status": "companion_manifest", "path": acc, "rows": n_rows}
     if archive == "PRIDE":
         url = f"https://www.ebi.ac.uk/pride/ws/archive/v2/projects/{acc}"
-    elif archive in {"ENA", "SRA"} and acc.startswith(("ERR", "SRR", "DRR")):
+    elif archive in {"ENA", "SRA", "BIOPROJECT"} and acc.startswith(("ERR", "SRR", "DRR", "ERP", "SRP")):
         url = (
             "https://www.ebi.ac.uk/ena/portal/api/filereport"
             f"?accession={acc}&result=read_run&format=json&fields=run_accession,fastq_md5,read_count,base_count"
@@ -74,8 +89,11 @@ def main(argv: list[str] | None = None) -> int:
     rows = load_manifest()
     if args.case:
         norm = args.case.strip().lower()
-        if norm.startswith("c") and "/" not in norm:
-            norm = f"c/{int(norm[1:])}"
+        m = re.fullmatch(r"c/?0*(\d+)", norm)
+        if not m:
+            print(f"Invalid case format '{args.case}'. Expected e.g. c/35 or c035.", file=sys.stderr)
+            return 2
+        norm = f"c/{int(m.group(1))}"
         rows = [r for r in rows if r["case_id"].lower() == norm]
         if not rows:
             print(f"No manifest rows found for case '{args.case}'.", file=sys.stderr)
